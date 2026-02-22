@@ -1,0 +1,68 @@
+<section class="hero" id="home">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="hero-content">
+    <div class="badge"><div class="badge-dot"></div> 2,400+ Shops Listed Worldwide</div>
+
+    <h1>Find Your Perfect<br>Coffee Moment</h1>
+    <p>Search thousands of coffee shops by name, vibe, or roast preference.<br>The world's finest brews are just one search away.</p>
+
+    <!-- Animated Cup -->
+    <div class="cup-wrap">
+      <div class="steams">
+        <div class="steam-line"></div>
+        <div class="steam-line"></div>
+        <div class="steam-line"></div>
+      </div>
+      <div class="cup-body">
+        <div class="cup-liquid"><div class="cup-foam"></div></div>
+      </div>
+      <div class="cup-handle"></div>
+      <div class="cup-saucer"></div>
+    </div>
+
+    <!-- Search -->
+    <div class="search-wrap">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input [(ngModel)]="searchQuery" (keydown)="onKey($event)"
+               placeholder="Search by name, vibe, roast, or location…"/>
+        <button class="search-btn" (click)="search()">
+          <i class="fas fa-mug-hot"></i> Find Coffee
+        </button>
+      </div>
+      <p class="search-hint">
+        Try:
+        <span *ngFor="let h of hints; let last = last" (click)="quickSearch(h)">
+          {{h}}<ng-container *ngIf="!last"> · </ng-container>
+        </span>
+      </p>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-num">{{shopCount | number}}+</div>
+        <div class="stat-lbl">Shops</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">{{reviewCount | number}}+</div>
+        <div class="stat-lbl">Reviews</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">{{cityCount}}+</div>
+        <div class="stat-lbl">Cities</div>
+      </div>
+    </div>
+
+    <!-- Live Bean Ticker -->
+    <div class="bean-ticker">
+      <span class="ticker-icon">☕</span>
+      <span>Beans tracked live:</span>
+      <span class="live-num">{{beanTicker | number}}</span>
+      <span>roasted today</span>
+    </div>
+  </div>
+</section>

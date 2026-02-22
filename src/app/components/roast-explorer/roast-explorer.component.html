@@ -1,0 +1,16 @@
+<section class="roast-section" id="roast">
+  <p class="section-label">Explore by Roast</p>
+  <h2 class="section-title">Choose Your Roast Profile</h2>
+  <p class="section-sub">Click a roast to find matching shops</p>
+
+  <div class="roast-grid">
+    <div class="roast-card" *ngFor="let r of roasts" (click)="selectRoast(r, $event)">
+      <div class="roast-bean" [innerHTML]="beanSvg(r.icon)"></div>
+      <div class="roast-name">{{r.name}}</div>
+      <div class="roast-temp">{{r.temp}}</div>
+      <div class="roast-bar-bg">
+        <div class="roast-bar" [style.background]="r.color" [style.width.%]="r.bar"></div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,46 @@
+<section class="results-section" id="results" [class.visible]="visible">
+  <div class="results-header">
+    <div>
+      <div class="results-title">
+        {{ results.length ? 'Results for "' + query + '"' : 'No Results' }}
+      </div>
+      <div class="results-count" *ngIf="results.length">
+        {{ results.length }} shop{{ results.length > 1 ? 's' : '' }} found
+      </div>
+    </div>
+  </div>
+
+  <div class="shops-grid" *ngIf="results.length; else noResults">
+    <div class="shop-card" *ngFor="let shop of results">
+      <div class="shop-thumb"></div>
+      <div class="shop-body">
+        <div class="shop-top">
+          <div class="shop-name">{{shop.name}}</div>
+          <div class="shop-specialty">{{shop.specialty}}</div>
+        </div>
+        <div class="shop-rating">
+          <span>{{stars(shop.rating)}}</span>
+          <strong>{{shop.rating}}</strong>
+          <span class="reviews">({{shop.reviews}})</span>
+        </div>
+        <div class="shop-meta">
+          <div class="meta-row"><i class="fas fa-location-dot"></i>{{shop.location}}</div>
+          <div class="meta-row"><i class="fas fa-person-walking"></i>{{shop.distance}}</div>
+          <div class="meta-row"><i class="fas fa-clock"></i>{{shop.hours}}</div>
+          <div class="meta-row">
+            <i class="fas fa-circle" [style.color]="shop.open ? '#6db876' : '#cc5555'" style="font-size:7px"></i>
+            <span [style.color]="shop.open ? '#6db876' : '#cc5555'">{{shop.open ? 'Open now' : 'Closed'}}</span>
+          </div>
+        </div>
+      </div>
+      <div class="shop-footer"><button class="btn-view">View Details →</button></div>
+    </div>
+  </div>
+
+  <ng-template #noResults>
+    <div class="no-results" *ngIf="visible">
+      <i class="fas fa-mug-saucer"></i>
+      <p>No shops matched. Try another keyword.</p>
+    </div>
+  </ng-template>
+</section>

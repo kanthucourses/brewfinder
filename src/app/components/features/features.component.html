@@ -1,0 +1,11 @@
+<section class="features" id="features">
+  <p class="section-label">Why BrewFinder</p>
+  <h2 class="section-title">Everything a Coffee Lover Needs</h2>
+  <div class="features-grid">
+    <div class="f-card" *ngFor="let f of features">
+      <div class="f-icon-wrap"><i [class]="f.icon"></i></div>
+      <h3 class="f-title">{{f.title}}</h3>
+      <p class="f-desc">{{f.desc}}</p>
+    </div>
+  </div>
+</section>

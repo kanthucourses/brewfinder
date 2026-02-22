@@ -1,0 +1,45 @@
+@keyframes slideCard { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
+@keyframes shimmer   { 0%{background-position:-600px 0} 100%{background-position:600px 0} }
+
+.results-section { position:relative;z-index:5;padding:80px 48px;display:none; }
+.results-section.visible { display:block; }
+
+.results-header { display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto 36px; }
+.results-title  { font-size:26px;font-weight:800;color:var(--cream); }
+.results-count  { font-size:13px;color:var(--muted); }
+
+.shops-grid {
+  display: grid; grid-template-columns: repeat(auto-fill,minmax(270px,1fr));
+  gap: 22px; max-width: 1200px; margin: 0 auto;
+}
+
+.shop-card {
+  background: rgba(255,255,255,.04); border: 1px solid rgba(212,124,74,.18);
+  border-radius: 18px; overflow: hidden; cursor: pointer; transition: all .3s;
+  animation: slideCard .5s ease-out both;
+  &:hover { transform:translateY(-8px);border-color:rgba(212,124,74,.5);box-shadow:0 22px 52px rgba(0,0,0,.5); }
+}
+
+.shop-thumb {
+  height: 5px;
+  background: linear-gradient(90deg,var(--warm),var(--warm2),var(--cream));
+  background-size: 200%; animation: shimmer 3s linear infinite;
+}
+
+.shop-body { padding: 20px; }
+.shop-top  { display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px; }
+.shop-name { font-size:16px;font-weight:700;color:var(--cream); }
+.shop-specialty { font-size:11px;color:var(--warm);background:rgba(212,124,74,.1);border:1px solid rgba(212,124,74,.25);padding:3px 9px;border-radius:999px;white-space:nowrap; }
+.shop-rating { display:flex;align-items:center;gap:5px;font-size:13px;color:var(--warm);margin-bottom:14px; }
+.reviews { color:var(--muted);font-size:11.5px; }
+.shop-meta { display:flex;flex-direction:column;gap:7px; }
+.meta-row  { display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted);
+  i { color:var(--warm);width:15px;text-align:center; } }
+.shop-footer { padding:13px 20px;border-top:1px solid rgba(212,124,74,.08);display:flex;justify-content:flex-end; }
+.btn-view { font-size:12.5px;color:var(--warm);background:none;border:1px solid rgba(212,124,74,.3);padding:6px 15px;border-radius:8px;cursor:pointer;transition:all .25s;
+  &:hover { background:var(--warm);color:#fff; } }
+
+.no-results { text-align:center;padding:80px 20px;color:var(--muted);
+  i { font-size:48px;color:rgba(212,124,74,.3);display:block;margin-bottom:16px; } }
+
+@media(max-width:640px) { .results-section { padding:60px 18px; } }
